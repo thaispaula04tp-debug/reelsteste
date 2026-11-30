@@ -1,0 +1,39 @@
+name: 2 - Conectar Google (colar endereço)
+
+on:
+  workflow_dispatch:
+    inputs:
+      endereco:
+        description: "Cole aqui o endereço inteiro que apareceu no navegador (começa com http://localhost)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  conectar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Esconder o código nos logs
+        env:
+          ENDERECO: ${{ inputs.endereco }}
+        run: echo "::add-mask::$ENDERECO"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Trocar o código pelo acesso
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          PASTA_RAIZ_ID: ${{ vars.PASTA_RAIZ_ID }}
+          ENDERECO: ${{ inputs.endereco }}
+        run: python -m robo.conectar codigo "$ENDERECO"
+      - name: Salvar acesso (criptografado)
+        run: |
+          git config user.name "robo-reels"
+          git config user.email "robo-reels@users.noreply.github.com"
+          git add token_google.enc
+          git commit -m "Conecta Google Drive (acesso criptografado)"
+          git push

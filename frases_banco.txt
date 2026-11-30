@@ -1,0 +1,62 @@
+# Banco de frases reserva (usado quando a IA não está configurada ou falha).
+# Uma frase por bloco, separadas por linha em branco. Use \n para quebrar linha.
+
+Falaram que depois de ter filho não sobra tempo pra você.\nSobra sim. Às 4h30 da manhã.
+
+Ninguém vê o despertador tocando de madrugada.\nSó vê o resultado depois.
+
+Eu não treino porque sobra tempo.\nEu treino porque prometi que não ia me esquecer de mim.
+
+Ser mãe me ensinou que ninguém vem me salvar.\nEntão eu mesma levanto e vou.
+
+Tem dia que o treino é a única hora do dia que é só minha.
+
+Não é sobre corpo.\nÉ sobre provar pra mim mesma que eu ainda estou aqui.
+
+Ele dorme, a casa dorme, o mundo dorme.\nE eu tô aqui, escolhendo cuidar de mim.
+
+Eu achei que maternidade era me deixar sempre pra depois.\nAprendi que eu também faço parte da família.
+
+Disciplina de mãe é treinar cansada, com sono e com filho no colo se precisar.
+
+Ninguém aplaude o treino das 4h30.\nE tudo bem. Não é pra eles.
+
+Quando eu me cuido, eu cuido melhor de quem eu amo.
+
+Mãe também cansa.\nMas mãe também se escolhe.
+
+Não tenho tempo sobrando.\nTenho prioridade.
+
+Tem mãe que acorda cedo pra trabalhar.\nEu acordo mais cedo ainda pra não desistir de mim.
+
+O treino não resolve a vida.\nMas me lembra que eu dou conta.
+
+Eu quero que meu filho cresça vendo uma mãe que não desistiu dela mesma.
+
+Às vezes o treino é 20 minutos.\nMas são 20 minutos que eu não abro mão.
+
+Me disseram que eu ia perder minha essência depois de ser mãe.\nEu só tô reconstruindo ela todo dia, às 4h30.
+
+Cansada? Sempre.\nParada? Nunca.
+
+Eu não espero a motivação aparecer.\nEu acordo antes dela.
+
+Criar filho, trabalhar, cuidar da casa e ainda treinar.\nNão é fácil. Mas é meu.
+
+Ninguém vê as olheiras do esforço.\nMas meu corpo e minha cabeça sentem a diferença.
+
+Não é o treino perfeito.\nÉ o treino possível. E ele conta.
+
+Antes eu me deixava por último.\nHoje eu me coloco na lista.
+
+Treinar de madrugada é o meu jeito de dizer: eu ainda existo.
+
+Você não precisa de academia cara.\nPrecisa de uma decisão e de um despertador.
+
+O dia vai ser corrido de qualquer jeito.\nPelo menos começa comigo.
+
+Ele vai lembrar da mãe que se cuidava.\nÉ isso que eu quero ensinar.
+
+Tem dia que eu treino chorando.\nMas eu treino.
+
+Meu momento de paz tem cheiro de café e barulho de bike às 4h30.

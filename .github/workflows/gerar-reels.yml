@@ -1,0 +1,35 @@
+name: Gerar Reels do dia
+
+on:
+  schedule:
+    - cron: "17 8 * * *"   # todo dia por volta das 05:17 (horário de Brasília)
+  workflow_dispatch:
+    inputs:
+      quantidade:
+        description: "Quantos vídeos gerar agora"
+        default: "5"
+
+concurrency: robo-reels
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -r requirements.txt
+      - name: Gerar vídeos
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PASTA_RAIZ_ID: ${{ vars.PASTA_RAIZ_ID }}
+          QTD_VIDEOS: ${{ inputs.quantidade || vars.QTD_VIDEOS || '5' }}
+          FONTE: ${{ vars.FONTE }}
+          ESTILO_TEXTO: ${{ vars.ESTILO_TEXTO }}
+        run: python -m robo.main
