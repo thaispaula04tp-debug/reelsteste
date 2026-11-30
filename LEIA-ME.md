@@ -38,7 +38,7 @@ Aba **Secrets**:
 - `ANTHROPIC_API_KEY` (opcional): chave da console.anthropic.com, para gerar frases novas com IA
 
 Aba **Variables**:
-- `PASTA_RAIZ_ID` = `1OM0seqH_VdBMPfMk9t9zdufmU015WXWY`
+- `PASTA_RAIZ_ID` = o código da pasta principal do Drive (o trecho do link depois de `folders/` e antes do `?`)
 - `QTD_VIDEOS` = `5` (quantos vídeos por dia)
 - `ESTILO_TEXTO` = `contorno` ou `branco` (opcional)
 
