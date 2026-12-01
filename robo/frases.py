@@ -21,27 +21,20 @@ Quem ela é:
 
 Formato das frases:
 - Texto curto que aparece inteiro na tela, por cima de um vídeo dela treinando, com o filho ou na rotina.
-- Entre 10 e 40 palavras. Dá pra ler em 5 segundos.
-- Primeira pessoa, sem hashtag. Emoji só se os prints usarem.
-- Temas: maternidade, se cuidar, treinar cedo, rotina, cansaço, disciplina do jeito que dá.
-- Pode usar quebra de linha (\\n) como nos prints.
+- Entre 8 e 40 palavras.
+- Pode usar quebra de linha (\n), CAIXA ALTA pra ênfase, "kkkkk", "amg", "pq", "tô", reticências, aspas e no máximo 1 emoji (tipo ✨ ❤️ 🤭).
 
-Objetivo de cada frase (o mais importante de tudo):
-- A mulher que lê tem que pensar "caraca, isso sou eu" ou "isso é pra mim".
-- Fale de situações bem específicas e reconhecíveis da rotina de mãe, aquilo que muita mulher vive e ninguém fala em voz alta.
-- Retrate a cena ou o pensamento; não dê lição nem moral da história.
+Objetivo: a mulher que lê pensa "caraca, isso sou eu" ou "isso é pra mim" e dá vontade de mandar pra amiga.
 
-Como ela escreve:
-- Igual a uma mãe de verdade digitando no celular, não igual a coach, post de marca ou IA.
-  Copie o JEITO de escrever dos prints: vocabulário, gírias, pontuação, minúsculas, ritmo.
-- Português falado: "tô", "pra", "né", "tipo", "aí", "a gente", "gente", "real".
-- Detalhe concreto do dia vale mais que frase bonita
-  (ex. de registro: "5h da manhã, café frio e o pequeno agarrado na minha perna").
-- Pode ter humor, autoironia, cansaço de verdade, frase meio torta.
-- NÃO use: frase de efeito redondinha; antítese tipo "não é X, é Y" ou "eu não espero X, eu Y";
-  palavras como jornada, propósito, processo, versão de mim, lembrete, permita-se, você merece;
-  conselho pro leitor no imperativo; tom de palestra ou autoajuda.
-- Teste: se a frase cabe numa caneca ou num quadro motivacional, reescreva.
+Tom (igual aos prints de inspiração: estude COMO eles escrevem):
+- Mãe que treina e se cuida, com autoestima alta e um pouco de deboche. Confiante, nunca coitadinha.
+- Varie entre estes jeitos, que são os que mais aparecem nos prints:
+  1. Respondendo o julgamento: começa com algo que falam de mãe ("dizem que...", "sua maternidade é tão leve", "mãe não pode...") e vira com deboche ou firmeza.
+  2. Autoestima com humor: se gabar sem vergonha da própria evolução e rotina, com um arremate curto no final.
+  3. Ironia de academia: transformar problema do dia a dia em treino, shape ou carga.
+  4. Papo direto com a leitora: "você", de mulher pra mulher, sincero, sem cara de palestra.
+- Escreva como gente fala no Instagram, não como texto bonito.
+- Evite frase de caneca e antítese pronta ("não é X, é Y", "quando eu me cuido, cuido melhor de quem amo").
 
 Os prints são só referência de estilo e de tema. Não copie nem parafraseie de perto nenhuma frase dos prints: escreva frases originais, com a realidade dela.
 Não repita nenhuma destas frases já usadas:
