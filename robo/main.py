@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .drive import Drive
 from .frases import obter_frases
-from .render import EXT_FOTO, EXT_VIDEO, montar_reel
+from .render import EXT_FOTO, EXT_VIDEO, montar_montagem, montar_reel
 from .token import carregar_refresh_token
 
 FUSO = timezone(timedelta(hours=-3))  # Brasília
@@ -83,29 +83,58 @@ def main() -> None:
     frases = obter_frases(qtd, insp_imgs, insp_txt, usadas)
     escolhidos = escolher_takes(takes, usos, len(frases), hoje)
 
+    # 1 em cada N vídeos vira montagem de mini takes de ~1 s (N = MONTAGEM_A_CADA, padrão 5)
+    a_cada = max(1, int(os.environ.get("MONTAGEM_A_CADA") or 5))
+    pedido = (os.environ.get("MONTAGENS") or "").strip()
+    n_videos = len(escolhidos)
+    if pedido.isdigit():
+        k = min(int(pedido), n_videos)
+    else:
+        k = n_videos // a_cada + (1 if random.random() < (n_videos % a_cada) / a_cada else 0)
+    indices_montagem = set(random.sample(range(1, n_videos + 1), k)) if k else set()
+    videos = [t for t in takes if _ext(t["name"]) in EXT_VIDEO] or takes
+
     id_dia = drive.subpasta(id_prontos, hoje)
     ja_existem = len(drive.listar(id_dia))
     baixados: dict[str, Path] = {}
     feitos = 0
     for i, (take, frase) in enumerate(zip(escolhidos, frases), start=1):
         try:
-            if take["id"] not in baixados:
-                destino = tmp / f"take_{take['id']}{_ext(take['name'])}"
-                drive.baixar(take["id"], str(destino))
-                baixados[take["id"]] = destino
+            if i in indices_montagem:
+                extras = [t for t in videos if t["id"] != take["id"]]
+                random.shuffle(extras)
+                cortes = random.randint(5, 7)
+                grupo = [take] + extras[: cortes - 1]
+                while len(grupo) < cortes:   # poucos takes: repete com outro trecho
+                    grupo.append(random.choice(grupo))
+                random.shuffle(grupo)
+            else:
+                grupo = [take]
+            for t in grupo:
+                if t["id"] not in baixados:
+                    destino = tmp / f"take_{t['id']}{_ext(t['name'])}"
+                    drive.baixar(t["id"], str(destino))
+                    baixados[t["id"]] = destino
             saida = tmp / f"reel_{i:02d}.mp4"
-            dur = montar_reel(baixados[take["id"]], frase, saida, fonte=fonte, estilo=estilo)
+            if len(grupo) > 1:
+                dur = montar_montagem([baixados[t["id"]] for t in grupo], frase, saida,
+                                      fonte=fonte, estilo=estilo)
+                origem = f"montagem de {len(grupo)} cortes: " + ", ".join(t["name"] for t in grupo)
+            else:
+                dur = montar_reel(baixados[take["id"]], frase, saida, fonte=fonte, estilo=estilo)
+                origem = take["name"]
             nome = f"{hoje}_{ja_existem + i:02d}.mp4"
-            drive.enviar(str(saida), id_dia, nome, descricao=f"Frase: {frase}\nTake: {take['name']}")
+            drive.enviar(str(saida), id_dia, nome, descricao=f"Frase: {frase}\nTake: {origem}")
         except Exception as e:
             print(f"[erro] take {take['name']}: {e}")
             continue
-        u = usos.setdefault(take["id"], {"nome": take["name"], "vezes": 0})
-        u["vezes"] += 1
-        u["ultimo"] = hoje
+        for t in {t["id"]: t for t in grupo}.values():
+            u = usos.setdefault(t["id"], {"nome": t["name"], "vezes": 0})
+            u["vezes"] += 1
+            u["ultimo"] = hoje
         usadas.append(frase)
         feitos += 1
-        print(f"OK {nome} ({dur:.1f}s) — {take['name']} — {frase!r}")
+        print(f"OK {nome} ({dur:.1f}s) — {origem} — {frase!r}")
 
     estado["frases_usadas"] = usadas[-500:]
     estado["ultima_execucao"] = agora.isoformat(timespec="minutes")
