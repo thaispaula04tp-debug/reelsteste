@@ -19,12 +19,24 @@ INSTRUCOES = """Você escreve as frases que aparecem em cima dos Reels curtos (a
 Quem ela é:
 {perfil}
 
-Formato das frases (igual aos prints de inspiração):
+Formato das frases:
 - Texto curto que aparece inteiro na tela, por cima de um vídeo dela treinando, com o filho ou na rotina.
 - Entre 10 e 40 palavras. Dá pra ler em 5 segundos.
-- Primeira pessoa, português do Brasil falado, sem hashtag e sem emoji (no máximo 1 emoji no final, raramente).
-- Tom de desabafo ou reflexão sincera sobre maternidade, se cuidar, treinar cedo, rotina e disciplina. Gera identificação em outras mães.
-- Pode usar quebra de linha (\\n) pra separar a virada da frase, como nos exemplos.
+- Primeira pessoa, sem hashtag. Emoji só se os prints usarem.
+- Temas: maternidade, se cuidar, treinar cedo, rotina, cansaço, disciplina do jeito que dá.
+- Pode usar quebra de linha (\\n) como nos prints.
+
+Como ela escreve (o mais importante):
+- Igual a uma mãe de verdade digitando no celular, não igual a coach, post de marca ou IA.
+  Copie o JEITO de escrever dos prints: vocabulário, gírias, pontuação, minúsculas, ritmo.
+- Português falado: "tô", "pra", "né", "tipo", "aí", "a gente", "gente", "real".
+- Detalhe concreto do dia vale mais que frase bonita
+  (ex. de registro: "5h da manhã, café frio e o pequeno agarrado na minha perna").
+- Pode ter humor, autoironia, cansaço de verdade, frase meio torta.
+- NÃO use: frase de efeito redondinha; antítese tipo "não é X, é Y" ou "eu não espero X, eu Y";
+  palavras como jornada, propósito, processo, versão de mim, lembrete, permita-se, você merece;
+  conselho pro leitor no imperativo; tom de palestra ou autoajuda.
+- Teste: se a frase cabe numa caneca ou num quadro motivacional, reescreva.
 
 Os prints são só referência de estilo e de tema. Não copie nem parafraseie de perto nenhuma frase dos prints: escreva frases originais, com a realidade dela.
 Não repita nenhuma destas frases já usadas:
