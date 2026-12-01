@@ -137,3 +137,40 @@ def montar_reel(take: Path, frase: str, saida: Path, fonte: str = "figtree",
            "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(saida)]
     subprocess.run(cmd, check=True)
     return dur
+
+def montar_montagem(takes: list[Path], frase: str, saida: Path, fonte: str = "figtree",
+                    estilo: str = "contorno", corte: float = 1.0) -> float:
+    """Gera um Reel com vários mini takes de ~1 s em sequência, com a frase por cima."""
+    png = imagem_texto(frase, fonte, estilo=estilo)
+    cover = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1"
+    entradas, filtros, rotulos = [], [], []
+    dur = 0.0
+    for take in takes:
+        take = Path(take)
+        ext = take.suffix.lower()
+        if ext in EXT_VIDEO:
+            total = _duracao_video(take)
+            d = min(corte, total)
+            inicio = random.uniform(0, max(0.0, total - d))
+            entradas += ["-ss", f"{inicio:.2f}", "-t", f"{d:.2f}", "-i", str(take)]
+        elif ext in EXT_FOTO:
+            d = corte
+            entradas += ["-loop", "1", "-t", f"{d:.2f}", "-i", str(_foto_para_jpg(take))]
+        else:
+            continue
+        n = len(rotulos)
+        filtros.append(f"[{n}:v]{cover},fps={FPS},trim=duration={d:.2f},setpts=PTS-STARTPTS[c{n}]")
+        rotulos.append(f"[c{n}]")
+        dur += d
+    if not rotulos:
+        raise ValueError("Nenhum take válido para a montagem.")
+    k = len(rotulos)
+    filtro = ";".join(filtros) + f";{''.join(rotulos)}concat=n={k}:v=1:a=0[bg]"
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", *entradas, "-i", str(png),
+           "-f", "lavfi", "-t", f"{dur:.2f}", "-i", "anullsrc=r=44100:cl=stereo",
+           "-filter_complex", f"{filtro};[bg][{k}:v]overlay=0:0,format=yuv420p[v]",
+           "-map", "[v]", "-map", f"{k + 1}:a", "-t", f"{dur:.2f}",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-profile:v", "high",
+           "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(saida)]
+    subprocess.run(cmd, check=True)
+    return dur
