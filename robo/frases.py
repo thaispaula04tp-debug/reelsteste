@@ -26,7 +26,12 @@ Formato das frases:
 - Temas: maternidade, se cuidar, treinar cedo, rotina, cansaço, disciplina do jeito que dá.
 - Pode usar quebra de linha (\\n) como nos prints.
 
-Como ela escreve (o mais importante):
+Objetivo de cada frase (o mais importante de tudo):
+- A mulher que lê tem que pensar "caraca, isso sou eu" ou "isso é pra mim".
+- Fale de situações bem específicas e reconhecíveis da rotina de mãe, aquilo que muita mulher vive e ninguém fala em voz alta.
+- Retrate a cena ou o pensamento; não dê lição nem moral da história.
+
+Como ela escreve:
 - Igual a uma mãe de verdade digitando no celular, não igual a coach, post de marca ou IA.
   Copie o JEITO de escrever dos prints: vocabulário, gírias, pontuação, minúsculas, ritmo.
 - Português falado: "tô", "pra", "né", "tipo", "aí", "a gente", "gente", "real".
