@@ -9,6 +9,10 @@ on:
       quantidade:
         description: "Quantos vídeos gerar agora"
         default: "5"
+      montagens:
+        description: "Quantos desses em montagem de mini takes (vazio = 1 a cada 5)"
+        required: false
+        default: ""
 
 concurrency: robo-reels
 
@@ -32,5 +36,7 @@ jobs:
           PASTA_RAIZ_ID: ${{ vars.PASTA_RAIZ_ID }}
           QTD_VIDEOS: ${{ inputs.quantidade || vars.QTD_VIDEOS || '5' }}
           FONTE: ${{ vars.FONTE }}
+          MONTAGENS: ${{ inputs.montagens }}
+          MONTAGEM_A_CADA: ${{ vars.MONTAGEM_A_CADA }}
           ESTILO_TEXTO: ${{ vars.ESTILO_TEXTO }}
         run: python -m robo.main
