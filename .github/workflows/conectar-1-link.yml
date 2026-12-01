@@ -13,5 +13,5 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - env:
-          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
         run: python -m robo.conectar link
