@@ -26,7 +26,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Trocar o código pelo acesso
         env:
-          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           PASTA_RAIZ_ID: ${{ vars.PASTA_RAIZ_ID }}
           ENDERECO: ${{ inputs.endereco }}
