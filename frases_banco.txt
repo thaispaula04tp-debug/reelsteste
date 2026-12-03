@@ -1,62 +1,41 @@
-# Banco de frases reserva (usado quando a IA não está configurada ou falha).
+# Banco de frases APROVADAS pela Thais.
 # Uma frase por bloco, separadas por linha em branco. Use \n para quebrar linha.
+# Todo dia o robô mistura frases daqui com frases novas da IA (inspiradas nos prints + nestas).
 
-Falaram que depois de ter filho não sobra tempo pra você.\nSobra sim. Às 4h30 da manhã.
+"Você tá velha demais pra isso."\nFoi o que eu ouvi. Hoje é o que me faz levantar às 4h30.
 
-Ninguém vê o despertador tocando de madrugada.\nSó vê o resultado depois.
+Já tive vergonha de treinar.\nAchei que iam me achar ridícula. Mãe, gordinha, começando do zero.
 
-Eu não treino porque sobra tempo.\nEu treino porque prometi que não ia me esquecer de mim.
+"O que vão pensar de mim agora que sou mãe?"\nPensei isso por meses. E deixei de viver por isso.
 
-Ser mãe me ensinou que ninguém vem me salvar.\nEntão eu mesma levanto e vou.
+Me olhei no espelho depois do parto e não me reconheci.\nFoi aí que eu decidi voltar pra mim.
 
-Tem dia que o treino é a única hora do dia que é só minha.
+Tem dia que eu me sinto só "a mãe de alguém".\nO treino me lembra que eu ainda sou eu.
 
-Não é sobre corpo.\nÉ sobre provar pra mim mesma que eu ainda estou aqui.
+Ninguém fala da culpa de tirar 20 minutos pra você.\nEu sinto. E vou mesmo assim.
 
-Ele dorme, a casa dorme, o mundo dorme.\nE eu tô aqui, escolhendo cuidar de mim.
+"Agora que é mãe, pra que se arrumar?"\nPra mim. Só isso já basta.
 
-Eu achei que maternidade era me deixar sempre pra depois.\nAprendi que eu também faço parte da família.
+Eu tinha medo de começar e todo mundo ver que eu não conseguia.\nComecei mesmo assim.
 
-Disciplina de mãe é treinar cansada, com sono e com filho no colo se precisar.
+Sou mãe, trabalho e cuido da casa.\nQuem mais tá tentando caber na própria vida? 🙋‍♀️
 
-Ninguém aplaude o treino das 4h30.\nE tudo bem. Não é pra eles.
+Fiquei anos sem treinar depois que virei mãe.\nSe você também tá nessa, comenta "eu".
 
-Quando eu me cuido, eu cuido melhor de quem eu amo.
+Sono atrasado, filho no colo, casa bagunçada e mesmo assim eu treinei.\nQuem tá comigo nessa?
 
-Mãe também cansa.\nMas mãe também se escolhe.
+Eu achava que só eu me sentia perdida depois de ser mãe.\nSe você também se sente, fica aqui.
 
-Não tenho tempo sobrando.\nTenho prioridade.
+Mãe que treina de madrugada porque é o único horário que sobra.\nMe conta se você também é assim.
 
-Tem mãe que acorda cedo pra trabalhar.\nEu acordo mais cedo ainda pra não desistir de mim.
+Sou mãe, trabalho e às vezes acho que não vou dar conta.\nMas tô aqui pra te dizer que você também consegue ❤️
 
-O treino não resolve a vida.\nMas me lembra que eu dou conta.
+Se eu, com filho pequeno e acordando às 4h30, consegui recomeçar...\nVocê também consegue.
 
-Eu quero que meu filho cresça vendo uma mãe que não desistiu dela mesma.
+Você não tá velha. Não tá ridícula.\nVocê só ficou tempo demais em último lugar.
 
-Às vezes o treino é 20 minutos.\nMas são 20 minutos que eu não abro mão.
+Não precisa ser 1 hora.\nPrecisa ser hoje. Nem que sejam 10 minutos.
 
-Me disseram que eu ia perder minha essência depois de ser mãe.\nEu só tô reconstruindo ela todo dia, às 4h30.
+Recomeçar depois de ser mãe não é vergonha.\nVergonha é desistir de você.
 
-Cansada? Sempre.\nParada? Nunca.
-
-Eu não espero a motivação aparecer.\nEu acordo antes dela.
-
-Criar filho, trabalhar, cuidar da casa e ainda treinar.\nNão é fácil. Mas é meu.
-
-Ninguém vê as olheiras do esforço.\nMas meu corpo e minha cabeça sentem a diferença.
-
-Não é o treino perfeito.\nÉ o treino possível. E ele conta.
-
-Antes eu me deixava por último.\nHoje eu me coloco na lista.
-
-Treinar de madrugada é o meu jeito de dizer: eu ainda existo.
-
-Você não precisa de academia cara.\nPrecisa de uma decisão e de um despertador.
-
-O dia vai ser corrido de qualquer jeito.\nPelo menos começa comigo.
-
-Ele vai lembrar da mãe que se cuidava.\nÉ isso que eu quero ensinar.
-
-Tem dia que eu treino chorando.\nMas eu treino.
-
-Meu momento de paz tem cheiro de café e barulho de bike às 4h30.
+Pra mãe que vai ler isso cansada: eu sei.\nE mesmo assim eu acredito em você.

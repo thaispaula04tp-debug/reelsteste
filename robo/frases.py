@@ -21,22 +21,23 @@ Quem ela é:
 
 Formato das frases:
 - Texto curto que aparece inteiro na tela, por cima de um vídeo dela treinando, com o filho ou na rotina.
-- Entre 8 e 40 palavras.
-- Pode usar quebra de linha (\n), CAIXA ALTA pra ênfase, "kkkkk", "amg", "pq", "tô", reticências, aspas e no máximo 1 emoji (tipo ✨ ❤️ 🤭).
+- Entre 8 e 25 palavras (tem que dar pra ler em 5 segundos).
+- Pode usar quebra de linha (\n), aspas, reticências, "tô", "pq", "amg" e no máximo 1 emoji (tipo ❤️ 🙋‍♀️ ✨).
 
-Objetivo: a mulher que lê pensa "caraca, isso sou eu" ou "isso é pra mim" e dá vontade de mandar pra amiga.
+Objetivo: a mãe que lê pensa "caraca, isso sou eu", comenta, salva ou manda pra amiga.
 
-Tom (igual aos prints de inspiração: estude COMO eles escrevem):
-- Mãe que treina e se cuida, com autoestima alta e um pouco de deboche. Confiante, nunca coitadinha.
-- Varie entre estes jeitos, que são os que mais aparecem nos prints:
-  1. Respondendo o julgamento: começa com algo que falam de mãe ("dizem que...", "sua maternidade é tão leve", "mãe não pode...") e vira com deboche ou firmeza.
-  2. Autoestima com humor: se gabar sem vergonha da própria evolução e rotina, com um arremate curto no final.
-  3. Ironia de academia: transformar problema do dia a dia em treino, shape ou carga.
-  4. Papo direto com a leitora: "você", de mulher pra mulher, sincero, sem cara de palestra.
-- Escreva como gente fala no Instagram, não como texto bonito.
-- Evite frase de caneca e antítese pronta ("não é X, é Y", "quando eu me cuido, cuido melhor de quem amo").
+Linha principal: DOR e IDENTIFICAÇÃO. Varie entre:
+  1. Tocar na dor: o que falam ou o que ela mesma pensa depois de virar mãe ("você tá velha", "vai ficar ridícula", "o que vão pensar de mim agora que sou mãe?", não se reconhecer no espelho, culpa de tirar tempo pra si, vergonha de começar do zero). Primeiro a dor crua, depois a virada.
+  2. Identificação com convite: "sou mãe, trabalho, fiquei anos sem treinar... quem tá comigo nessa?", "se você também, comenta 'eu'".
+  3. Encorajamento de igual pra igual: ela admite que também acha que não vai dar conta e diz pra leitora que ela também consegue.
+  4. Às vezes (no máximo 1 a cada 4) o estilo dos prints de inspiração: autoestima com deboche, resposta afiada a julgamento.
+- Tom: mulher real falando com outra, sincera e acolhedora, sem cara de palestra nem de coach.
+- Evite frase de caneca e antítese pronta ("não é X, é Y").
 
-Os prints são só referência de estilo e de tema. Não copie nem parafraseie de perto nenhuma frase dos prints: escreva frases originais, com a realidade dela.
+Frases aprovadas por ela, para seguir o tom (não repita, crie novas na mesma linha):
+{aprovadas}
+
+Os prints são referência de estilo e de tema. Não copie nem parafraseie de perto nenhuma frase dos prints: escreva frases originais, com a realidade dela.
 Não repita nenhuma destas frases já usadas:
 {usadas}
 
@@ -64,8 +65,9 @@ def gerar_com_ia(n: int, inspiracoes: list[Path], textos_extra: list[str], usada
             "type": "base64", "media_type": "image/jpeg", "data": _imagem_b64(img)}})
     if textos_extra:
         conteudo.append({"type": "text", "text": "Frases de inspiração em texto:\n" + "\n---\n".join(textos_extra)})
+    aprovadas = "\n".join(f"- {a}" for a in _banco()) or "(nenhuma)"
     conteudo.append({"type": "text", "text": INSTRUCOES.format(
-        perfil=perfil, n=n, usadas="\n".join(f"- {u}" for u in usadas[-150:]) or "(nenhuma ainda)")})
+        perfil=perfil, n=n, aprovadas=aprovadas, usadas="\n".join(f"- {u}" for u in usadas[-150:]) or "(nenhuma ainda)")})
 
     client = anthropic.Anthropic()
     resp = client.beta.messages.create(
@@ -91,10 +93,14 @@ def gerar_com_ia(n: int, inspiracoes: list[Path], textos_extra: list[str], usada
     return frases[:n]
 
 
+def _banco() -> list[str]:
+    blocos = (RAIZ / "frases_banco.txt").read_text(encoding="utf-8").split("\n\n")
+    linhas = ["\n".join(l for l in b.strip().splitlines() if not l.startswith("#")) for b in blocos]
+    return [l.strip().replace("\\n", "\n") for l in linhas if l.strip()]
+
+
 def do_banco(n: int, usadas: list[str]) -> list[str]:
-    banco = [b.strip().replace("\\n", "\n") for b in
-             (RAIZ / "frases_banco.txt").read_text(encoding="utf-8").split("\n\n") if b.strip()]
-    banco = [b for b in banco if not b.startswith("#")]
+    banco = _banco()
     novas = [b for b in banco if b not in usadas]
     if len(novas) < n:            # acabou o banco: recomeça
         novas = banco
@@ -103,12 +109,16 @@ def do_banco(n: int, usadas: list[str]) -> list[str]:
 
 
 def obter_frases(n: int, inspiracoes: list[Path], textos_extra: list[str], usadas: list[str]) -> list[str]:
-    if os.environ.get("ANTHROPIC_API_KEY"):
+    """Mistura: metade das frases vem do banco aprovado, metade é criada pela IA."""
+    qtd_banco = (n + 1) // 2 if os.environ.get("ANTHROPIC_API_KEY") else n
+    frases = do_banco(qtd_banco, usadas)
+    falta = n - len(frases)
+    if falta > 0:
         try:
-            frases = gerar_com_ia(n, inspiracoes, textos_extra, usadas)
-            if len(frases) >= n:
-                return frases
-            return frases + do_banco(n - len(frases), usadas + frases)
+            frases += gerar_com_ia(falta, inspiracoes, textos_extra, usadas + frases)
         except Exception as e:  # nunca deixa o dia sem vídeo
-            print(f"[aviso] IA falhou ({e}); usando o banco de frases.")
-    return do_banco(n, usadas)
+            print(f"[aviso] IA falhou ({e}); usando só o banco de frases.")
+    if len(frases) < n:
+        frases += do_banco(n - len(frases), usadas + frases)
+    random.shuffle(frases)
+    return frases[:n]
