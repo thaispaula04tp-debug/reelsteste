@@ -1,41 +1,33 @@
 # Banco de frases APROVADAS pela Thais.
 # Uma frase por bloco, separadas por linha em branco. Use \n para quebrar linha.
-# Todo dia o robô mistura frases daqui com frases novas da IA (inspiradas nos prints + nestas).
+# Todo dia o robô mistura frases daqui com frases novas da IA (se a chave da API estiver configurada).
 
-"Você tá velha demais pra isso."\nFoi o que eu ouvi. Hoje é o que me faz levantar às 4h30.
+tinha vergonha de ir na academia pq achava que todo mundo ia olhar e pensar "olha a mãe gordinha tentando" kkkk hj treino em casa e amo
 
-Já tive vergonha de treinar.\nAchei que iam me achar ridícula. Mãe, gordinha, começando do zero.
+parei de tirar fotos minha depois que virei mãe pq não me reconhecia nelas... alguém mais?
 
-"O que vão pensar de mim agora que sou mãe?"\nPensei isso por meses. E deixei de viver por isso.
+minha calça jeans de antes ficou 2 anos guardada no fundo do armário esperando eu ter coragem
 
-Me olhei no espelho depois do parto e não me reconheci.\nFoi aí que eu decidi voltar pra mim.
+já ouvi "nossa vc mudou né" depois do parto e fingi que não doeu
 
-Tem dia que eu me sinto só "a mãe de alguém".\nO treino me lembra que eu ainda sou eu.
+a culpa de deixar eles dormindo e ir treinar 20 min é real viu, mas eu vou
 
-Ninguém fala da culpa de tirar 20 minutos pra você.\nEu sinto. E vou mesmo assim.
+teve uma época que eu só usava roupa larga e preta pra ninguém reparar em mim
 
-"Agora que é mãe, pra que se arrumar?"\nPra mim. Só isso já basta.
+mãe, trabalho fora, casa pra cuidar e fiquei 2 anos sem treinar. Quem tá comigo nessa? 🙋‍♀️
 
-Eu tinha medo de começar e todo mundo ver que eu não conseguia.\nComecei mesmo assim.
+se vc também acorda antes de todo mundo só pra ter 10 min de paz, comenta "eu" que quero te conhecer
 
-Sou mãe, trabalho e cuido da casa.\nQuem mais tá tentando caber na própria vida? 🙋‍♀️
+eu achava que era só eu que me sentia perdida depois de ser mãe. não é né?
 
-Fiquei anos sem treinar depois que virei mãe.\nSe você também tá nessa, comenta "eu".
+5h da manhã, garrafinha de água do lado e eu na bike rezando pro bebê não acordar kkkkk quem mais
 
-Sono atrasado, filho no colo, casa bagunçada e mesmo assim eu treinei.\nQuem tá comigo nessa?
+sou mãe, trabalho e tem dia que acho que não vou dar conta. tô aqui pra te falar que vc consegue sim, eu sou a prova
 
-Eu achava que só eu me sentia perdida depois de ser mãe.\nSe você também se sente, fica aqui.
+comecei com 10 min de bike e chorando de cansaço. hj já são 40. começa pequeno amiga
 
-Mãe que treina de madrugada porque é o único horário que sobra.\nMe conta se você também é assim.
+vc não tá velha e nem ridícula, vc tá cansada. é diferente
 
-Sou mãe, trabalho e às vezes acho que não vou dar conta.\nMas tô aqui pra te dizer que você também consegue ❤️
+não espera seu filho crescer pra voltar a cuidar de vc, eu esperei demais e me arrependo
 
-Se eu, com filho pequeno e acordando às 4h30, consegui recomeçar...\nVocê também consegue.
-
-Você não tá velha. Não tá ridícula.\nVocê só ficou tempo demais em último lugar.
-
-Não precisa ser 1 hora.\nPrecisa ser hoje. Nem que sejam 10 minutos.
-
-Recomeçar depois de ser mãe não é vergonha.\nVergonha é desistir de você.
-
-Pra mãe que vai ler isso cansada: eu sei.\nE mesmo assim eu acredito em você.
+se eu que durmo mal, trabalho e carrego filho no colo o dia todo consegui voltar, vc consegue também ❤️

@@ -21,18 +21,22 @@ Quem ela é:
 
 Formato das frases:
 - Texto curto que aparece inteiro na tela, por cima de um vídeo dela treinando, com o filho ou na rotina.
-- Entre 8 e 25 palavras (tem que dar pra ler em 5 segundos).
-- Pode usar quebra de linha (\n), aspas, reticências, "tô", "pq", "amg" e no máximo 1 emoji (tipo ❤️ 🙋‍♀️ ✨).
+- Entre 10 e 30 palavras, numa frase corrida só (sem quebra de linha).
+
+JEITO DE ESCREVER (o mais importante: NÃO pode ter cara de IA):
+- Escreva como uma mãe digitando no celular: quase tudo minúsculo, "vc", "pq", "hj", "tô", "né", "viu", "kkkk", "amiga".
+- Pontuação solta: vírgula ou reticências no lugar de ponto, pode terminar sem ponto final.
+- Nada de frase de efeito, antítese pronta ("não é X, é Y"), duas partes simétricas ou arremate bonito no final.
+- Use detalhe concreto e real da rotina (calça jeans guardada, roupa larga e preta, foto que parou de tirar, garrafinha de água do lado da bike, bebê que pode acordar) em vez de ideia abstrata.
+- Pode ser meio confissão, como quem conta pra amiga. No máximo 1 emoji, e só às vezes.
 
 Objetivo: a mãe que lê pensa "caraca, isso sou eu", comenta, salva ou manda pra amiga.
 
 Linha principal: DOR e IDENTIFICAÇÃO. Varie entre:
-  1. Tocar na dor: o que falam ou o que ela mesma pensa depois de virar mãe ("você tá velha", "vai ficar ridícula", "o que vão pensar de mim agora que sou mãe?", não se reconhecer no espelho, culpa de tirar tempo pra si, vergonha de começar do zero). Primeiro a dor crua, depois a virada.
-  2. Identificação com convite: "sou mãe, trabalho, fiquei anos sem treinar... quem tá comigo nessa?", "se você também, comenta 'eu'".
-  3. Encorajamento de igual pra igual: ela admite que também acha que não vai dar conta e diz pra leitora que ela também consegue.
-  4. Às vezes (no máximo 1 a cada 4) o estilo dos prints de inspiração: autoestima com deboche, resposta afiada a julgamento.
-- Tom: mulher real falando com outra, sincera e acolhedora, sem cara de palestra nem de coach.
-- Evite frase de caneca e antítese pronta ("não é X, é Y").
+  1. Dor: vergonha, julgamento ("nossa vc mudou né"), não se reconhecer, culpa de tirar tempo pra si, se esconder.
+  2. Identificação com convite: "quem tá comigo nessa?", "alguém mais?", "comenta 'eu'".
+  3. Encorajamento de igual pra igual: ela admite que também acha que não vai dar conta e fala que a leitora consegue.
+  4. Às vezes (no máximo 1 a cada 4) o tom dos prints de inspiração, mas sempre nesse jeito de escrever.
 
 Frases aprovadas por ela, para seguir o tom (não repita, crie novas na mesma linha):
 {aprovadas}
