@@ -16,6 +16,10 @@ on:
 
 concurrency: robo-reels
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   gerar:
     runs-on: ubuntu-latest
@@ -39,4 +43,5 @@ jobs:
           MONTAGENS: ${{ inputs.montagens }}
           MONTAGEM_A_CADA: ${{ vars.MONTAGEM_A_CADA }}
           ESTILO_TEXTO: ${{ vars.ESTILO_TEXTO }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python -m robo.main

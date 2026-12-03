@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .drive import Drive
-from .frases import obter_frases
+from .frases import _banco, obter_frases
 from .render import EXT_FOTO, EXT_VIDEO, montar_montagem, montar_reel
 from .token import carregar_refresh_token
 
@@ -35,6 +35,36 @@ def escolher_takes(takes: list[dict], usos: dict, n: int, hoje: str) -> list[dic
     while len(escolhidos) < n and fila:   # poucos takes: reaproveita com outra frase
         escolhidos += fila[: n - len(escolhidos)]
     return escolhidos
+
+
+def avisar_frases_acabando(drive: Drive, id_dia: str, restantes: int, qtd: int) -> None:
+    """Quando o banco aprovado não dá pro próximo dia, avisa no Drive e por e-mail (issue no GitHub)."""
+    titulo = "⚠️ Frases acabando: aprovar frases novas"
+    texto = (f"Sobraram só {restantes} frase(s) aprovada(s) que ainda não foram usadas "
+             f"(o robô faz {qtd} vídeo(s) por dia).\n"
+             "Peça frases novas ao Claude, aprove e ele coloca no banco (frases_banco.txt). "
+             "Enquanto isso o robô volta a repetir as frases antigas.")
+    try:
+        drive.enviar_texto(texto, id_dia, "⚠️ FRASES ACABANDO - aprovar novas.txt")
+    except Exception as e:
+        print(f"[aviso] não consegui criar o aviso no Drive: {e}")
+    token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    if not (token and repo):
+        return
+    import json
+    import urllib.request
+    cab = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    try:
+        req = urllib.request.Request(f"https://api.github.com/repos/{repo}/issues?state=open", headers=cab)
+        abertas = json.load(urllib.request.urlopen(req))
+        if any(i.get("title") == titulo for i in abertas):
+            return
+        corpo = json.dumps({"title": titulo, "body": texto}).encode()
+        req = urllib.request.Request(f"https://api.github.com/repos/{repo}/issues", data=corpo,
+                                     headers=cab, method="POST")
+        urllib.request.urlopen(req)
+    except Exception as e:
+        print(f"[aviso] não consegui abrir o aviso no GitHub: {e}")
 
 
 def main() -> None:
@@ -139,6 +169,10 @@ def main() -> None:
     estado["frases_usadas"] = usadas[-500:]
     estado["ultima_execucao"] = agora.isoformat(timespec="minutes")
     drive.salvar_estado(raiz, estado, id_estado)
+    restantes = len([b for b in _banco() if b not in usadas])
+    if restantes < qtd:
+        print(f"[aviso] só {restantes} frase(s) aprovada(s) nova(s) no banco.")
+        avisar_frases_acabando(drive, id_dia, restantes, qtd)
     print(f"Pronto: {feitos} vídeo(s) em '{PASTA_PRONTOS}/{hoje}'.")
     if feitos == 0:
         raise SystemExit(1)
