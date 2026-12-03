@@ -3,7 +3,7 @@ name: Gerar Reels do dia
 
 on:
   schedule:
-    - cron: "17 8 * * *"   # todo dia por volta das 05:17 (horário de Brasília)
+    - cron: "17 8 * * 1-5"   # segunda a sexta, por volta das 05:17 (horário de Brasília)
   workflow_dispatch:
     inputs:
       quantidade:
